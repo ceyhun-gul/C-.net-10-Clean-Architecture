@@ -1,0 +1,17 @@
+using CommerceAPI.Application.Interfaces.Services;
+using CommerceAPI.Application.Validators;
+using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CommerceAPI.Application;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddApplication(
+        this IServiceCollection services)
+    {
+        services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
+        services.AddScoped<IProductService, ProductService>();
+        return services;
+    }
+}

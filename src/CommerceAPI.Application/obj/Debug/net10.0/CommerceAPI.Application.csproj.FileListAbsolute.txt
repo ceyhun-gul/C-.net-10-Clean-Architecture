@@ -1,0 +1,15 @@
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/bin/Debug/net10.0/CommerceAPI.Application.deps.json
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/bin/Debug/net10.0/CommerceAPI.Application.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/bin/Debug/net10.0/CommerceAPI.Application.pdb
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/bin/Debug/net10.0/CommerceAPI.Domain.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/bin/Debug/net10.0/CommerceAPI.Domain.pdb
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.csproj.AssemblyReference.cache
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.AssemblyInfoInputs.cache
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.AssemblyInfo.cs
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.csproj.CoreCompileInputs.cache
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/Commerce.F6686F90.Up2Date
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/refint/CommerceAPI.Application.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.pdb
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/ref/CommerceAPI.Application.dll

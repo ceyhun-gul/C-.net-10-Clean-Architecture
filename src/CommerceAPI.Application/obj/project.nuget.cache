@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "7FZ+fqj4ong=",
+  "success": true,
+  "projectFilePath": "/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/CommerceAPI.Application.csproj",
+  "expectedPackageFiles": [
+    "/Users/ceyhungul/.nuget/packages/fluentvalidation/12.2.0/fluentvalidation.12.2.0.nupkg.sha512",
+    "/Users/ceyhungul/.nuget/packages/fluentvalidation.dependencyinjectionextensions/12.2.0/fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
+    "/Users/ceyhungul/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/10.0.15/microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
+    "/Users/ceyhungul/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.15/microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512"
+  ],
+  "logs": []
+}
