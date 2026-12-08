@@ -12,12 +12,36 @@ public class AppDbContext : DbContext
 
     public DbSet<Product> Products { get; set; }
     public DbSet<Category> Categories { get; set; }
+    public DbSet<User> Users { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
 
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<RefreshToken>(entity =>
 
+        {
+            entity.Property(x => x.TokenHash)
+                .IsRequired()
+                .HasMaxLength(64);
+
+            entity.HasIndex(x => x.TokenHash)
+                .IsUnique();
+
+            entity.HasIndex(x => x.UserId);
+
+            entity.HasOne(x => x.User)
+                .WithMany(x => x.RefreshTokens)
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.Ignore(x => x.IsExpired);
+
+            entity.Ignore(x => x.IsRevoked);
+
+            entity.Ignore(x => x.IsActive);
+        });
         modelBuilder.Entity<Product>()
             .HasOne(p => p.Category)
             .WithMany(c => c.Products)
@@ -37,5 +61,30 @@ public class AppDbContext : DbContext
             new Category { Id = 10, Name = "Aksesuar" },
             new Category { Id = 11, Name = "Araba" }
         );
+        modelBuilder.Entity<User>(entity =>
+
+        {
+            entity.Property(u => u.FirstName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(u => u.LastName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(u => u.Email)
+                .IsRequired()
+                .HasMaxLength(256);
+
+            entity.HasIndex(u => u.Email)
+                .IsUnique();
+
+            entity.Property(u => u.PasswordHash)
+                .IsRequired();
+
+            entity.Property(u => u.Role)
+                .IsRequired()
+                .HasMaxLength(50);
+        });
     }
 }

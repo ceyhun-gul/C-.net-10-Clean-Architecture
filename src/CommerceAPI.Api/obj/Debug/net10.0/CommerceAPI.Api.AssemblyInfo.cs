@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("8e0eca34-feba-4d0b-983f-c93388a5a50b")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("CommerceAPI.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b58100ed6b43895306dca3e2f0f3798037da8028")]
 [assembly: System.Reflection.AssemblyProductAttribute("CommerceAPI.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CommerceAPI.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

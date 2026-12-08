@@ -1,4 +1,5 @@
 using CommerceAPI.Application.Interfaces.Services;
+using CommerceAPI.Application.Services;
 using CommerceAPI.Application.Validators;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,6 +13,7 @@ public static class DependencyInjection
     {
         services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
         services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IAuthService, AuthService>();
         return services;
     }
 }

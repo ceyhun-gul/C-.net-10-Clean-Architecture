@@ -8,6 +8,7 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.AssemblyInfoInputs.cache
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.AssemblyInfo.cs
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.csproj.CoreCompileInputs.cache
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.sourcelink.json
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/Commerce.F6686F90.Up2Date
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/CommerceAPI.Application.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Application/obj/Debug/net10.0/refint/CommerceAPI.Application.dll

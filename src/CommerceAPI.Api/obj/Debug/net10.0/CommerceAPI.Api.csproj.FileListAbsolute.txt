@@ -18,6 +18,7 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/FluentValidation.DependencyInjectionExtensions.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Humanizer.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.Bcl.Cryptography.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.Build.Framework.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.CodeAnalysis.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.CodeAnalysis.CSharp.dll
@@ -34,6 +35,10 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.Extensions.Configuration.Binder.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.Extensions.DependencyModel.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.Extensions.Primitives.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.IdentityModel.Abstractions.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.IdentityModel.Logging.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.IdentityModel.Tokens.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.OpenApi.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.VisualStudio.SolutionPersistence.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Mono.TextTemplating.dll
@@ -56,6 +61,7 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/System.Composition.Hosting.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/System.Composition.Runtime.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/System.Composition.TypedParts.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/System.IdentityModel.Tokens.Jwt.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/System.IO.Pipelines.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/System.Text.Encodings.Web.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/System.Text.Json.dll
@@ -139,6 +145,7 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/CommerceAPI.Api.csproj.CoreCompileInputs.cache
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/CommerceAPI.Api.MvcApplicationPartsAssemblyInfo.cs
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/CommerceAPI.Api.MvcApplicationPartsAssemblyInfo.cache
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/CommerceAPI.Api.sourcelink.json
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/rjimswa.dswa.cache.json
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
@@ -154,3 +161,6 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/CommerceAPI.Api.pdb
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/CommerceAPI.Api.genruntimeconfig.cache
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/obj/Debug/net10.0/ref/CommerceAPI.Api.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll

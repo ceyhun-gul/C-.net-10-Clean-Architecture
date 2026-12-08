@@ -5,6 +5,7 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Domain/obj/Debug/net10.0/CommerceAPI.Domain.AssemblyInfoInputs.cache
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Domain/obj/Debug/net10.0/CommerceAPI.Domain.AssemblyInfo.cs
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Domain/obj/Debug/net10.0/CommerceAPI.Domain.csproj.CoreCompileInputs.cache
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Domain/obj/Debug/net10.0/CommerceAPI.Domain.sourcelink.json
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Domain/obj/Debug/net10.0/CommerceAPI.Domain.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Domain/obj/Debug/net10.0/refint/CommerceAPI.Domain.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Domain/obj/Debug/net10.0/CommerceAPI.Domain.pdb

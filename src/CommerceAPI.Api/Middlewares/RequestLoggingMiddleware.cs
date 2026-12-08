@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Text;
 
 namespace CommerceAPI.Api.Middlewares;
+
 public class RequestLoggingMiddleware
 
 {
@@ -26,6 +27,14 @@ public class RequestLoggingMiddleware
     public async Task InvokeAsync(HttpContext context)
 
     {
+        if (context.Request.Path.StartsWithSegments("/api/auth"))
+
+        {
+            await _next(context);
+
+            return;
+        }
+
         var stopwatch = Stopwatch.StartNew();
 
 
