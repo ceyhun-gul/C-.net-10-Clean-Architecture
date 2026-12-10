@@ -27,6 +27,9 @@ public static class DependencyInjection
                 configuration.GetConnectionString("DefaultConnection")
             )
         );
+        services.AddScoped<DatabaseSeeder>();
+        services.Configure<AdminSettings>(
+            configuration.GetSection("AdminSettings"));
         services.AddOptions<JwtSettings>()
             .Bind(configuration.GetSection("JwtSettings"))
             .Validate(x => Encoding.UTF8.GetByteCount(x.SecretKey) >= 32,

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi;
 
 namespace CommerceAPI.Api.Extensions;
@@ -25,12 +26,32 @@ public static class OpenApiExtensions
                         Description = "JWT Access Token"
                     };
 
-                document.Security ??= new List<OpenApiSecurityRequirement>();
+                return Task.CompletedTask;
+            });
 
-                document.Security.Add(new OpenApiSecurityRequirement
+            options.AddOperationTransformer((operation, context, cancellationToken) =>
+            {
+                var metadata = context.Description
+                    .ActionDescriptor.EndpointMetadata;
+
+                var allowAnonymous =
+                    metadata.OfType<IAllowAnonymous>().Any();
+
+                var requiresAuthorization =
+                    metadata.OfType<IAuthorizeData>().Any();
+
+                if (requiresAuthorization && !allowAnonymous)
                 {
-                    [new OpenApiSecuritySchemeReference("Bearer", document)] = []
-                });
+                    operation.Security ??=
+                        new List<OpenApiSecurityRequirement>();
+
+                    operation.Security.Add(
+                        new OpenApiSecurityRequirement
+                        {
+                            [new OpenApiSecuritySchemeReference(
+                                "Bearer")] = []
+                        });
+                }
 
                 return Task.CompletedTask;
             });

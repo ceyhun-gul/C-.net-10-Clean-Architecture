@@ -1,8 +1,11 @@
 using CommerceAPI.Api.DTOs;
+using CommerceAPI.Application.Constants;
 using CommerceAPI.Application.DTOs;
 using CommerceAPI.Application.Interfaces.Services;
+using CommerceAPI.Domain.Constants;
 using CommerceAPI.Domain.Entities;
 using FluentValidation;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CommerceAPI.Api.Controllers;
@@ -27,6 +30,7 @@ public class ProductsController : ControllerBase
 
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<IActionResult> GetProducts([FromQuery] ProductFilterDto filter)
     {
         var validationResult = await _filterValidator.ValidateAsync(filter);
@@ -72,6 +76,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Policy = Policies.CreateProduct)]
     public async Task<IActionResult> CreateProduct([FromBody] CreateProductDto product)
     {
         var validationResult = await _validator.ValidateAsync(product);
@@ -143,6 +148,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("{id}")]
+    [AllowAnonymous]
     public async Task<IActionResult> GetProductById(int id)
     {
         var product = await _productService.GetProductByIdAsync(id);
@@ -181,6 +187,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Policy = Policies.UpdateProduct)]
     public async Task<IActionResult> UpdateProductAsync(int id, [FromBody] UpdateProductDto product)
     {
         var validationResult = await _updateValidator.ValidateAsync(product);
@@ -241,6 +248,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Policy = Policies.DeleteProduct)]
     public async Task<IActionResult> DeleteProductAsync(int id)
     {
         var response = await _productService.DeleteProductAsync(id);

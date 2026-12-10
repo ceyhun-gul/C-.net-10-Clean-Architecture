@@ -14449,3 +14449,1467 @@ WHERE r."Id" = @id AND r."RevokedAt" IS NULL AND r."ExpiresAt" > @now
 2026-12-08 22:03:16.305 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 7.9011ms
 2026-12-08 22:03:16.305 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
 2026-12-08 22:03:16.305 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 18.0387ms
+2026-12-08 22:06:51.308 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/openapi/v1.json - null null
+2026-12-08 22:06:51.328 +03:00 [INF] Executing endpoint 'HTTP: GET /openapi/{documentName}.json'
+2026-12-08 22:06:51.343 +03:00 [INF] Executed endpoint 'HTTP: GET /openapi/{documentName}.json'
+2026-12-08 22:06:51.344 +03:00 [INF] TraceId: 0HNQLBNH8DA4T:00000001 | ResponseBody: {
+  "openapi": "3.1.1",
+  "info": {
+    "title": "CommerceAPI.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5066/"
+    }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "CategoryId",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "MinPrice",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "MaxPrice",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "Search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SortBy",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SortDirection",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateProductDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "stock": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "categoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "confirmPassword": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdateProductDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "stock": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "categoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "JWT Access Token",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Products"
+    }
+  ]
+}
+2026-12-08 22:06:51.351 +03:00 [INF] TraceId: 0HNQLBNH8DA4T:00000001 | HTTP GET /openapi/v1.json responded 200 in 25 ms | RequestBody: 
+2026-12-08 22:06:51.352 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/openapi/v1.json - 200 null application/json;charset=utf-8 44.0884ms
+2026-12-08 22:07:21.080 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/openapi/v1.json - null null
+2026-12-08 22:07:21.082 +03:00 [INF] Executing endpoint 'HTTP: GET /openapi/{documentName}.json'
+2026-12-08 22:07:21.087 +03:00 [INF] Executed endpoint 'HTTP: GET /openapi/{documentName}.json'
+2026-12-08 22:07:21.087 +03:00 [INF] TraceId: 0HNQLBNH8DA4U:00000001 | ResponseBody: {
+  "openapi": "3.1.1",
+  "info": {
+    "title": "CommerceAPI.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5066/"
+    }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "CategoryId",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "MinPrice",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "MaxPrice",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "Search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SortBy",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SortDirection",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateProductDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "stock": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "categoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "confirmPassword": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdateProductDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "stock": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "categoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "JWT Access Token",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Products"
+    }
+  ]
+}
+2026-12-08 22:07:21.089 +03:00 [INF] TraceId: 0HNQLBNH8DA4U:00000001 | HTTP GET /openapi/v1.json responded 200 in 6 ms | RequestBody: 
+2026-12-08 22:07:21.089 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/openapi/v1.json - 200 null application/json;charset=utf-8 8.2413ms
+2026-12-08 22:10:29.842 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=8&SortDirection=asc&SortBy=name - null null
+2026-12-08 22:10:29.842 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=4&SortDirection=desc&SortBy=id - null null
+2026-12-08 22:10:29.861 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:10:29.866 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:10:29.893 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Application.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-08 22:10:29.900 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Application.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-08 22:10:29.956 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:10:29.957 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:10:30.125 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-08 22:10:30.125 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-08 22:10:30.161 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Id" DESC
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Id" DESC
+2026-12-08 22:10:30.169 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Name"
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Name"
+2026-12-08 22:10:30.169 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 212.2616ms.
+2026-12-08 22:10:30.170 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 213.2538ms.
+2026-12-08 22:10:30.171 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.PagedResponse`1[[CommerceAPI.Application.DTOs.ProductResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:10:30.171 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.PagedResponse`1[[CommerceAPI.Application.DTOs.ProductResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:10:30.186 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 285.7415ms
+2026-12-08 22:10:30.186 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:10:30.186 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 292.846ms
+2026-12-08 22:10:30.186 +03:00 [INF] TraceId: 0HNQLBNH8DA50:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":10006,"name":"terst","description":"test","price":0.1,"stock":10,"categoryId":2,"categoryName":"Giyim"},{"id":10005,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":10004,"name":"Ürün 10000","description":"Ürün 10000 açıklaması","price":16848,"stock":42,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":10003,"name":"Ürün 9999","description":"Ürün 9999 açıklaması","price":32744,"stock":36,"categoryId":10,"categoryName":"Aksesuar"}],"page":1,"pageSize":4,"totalCount":10002,"totalPages":2501,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-08 22:10:30.187 +03:00 [INF] TraceId: 0HNQLBNH8DA50:00000001 | HTTP GET /api/products responded 200 in 331 ms | RequestBody: 
+2026-12-08 22:10:30.186 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:10:30.188 +03:00 [INF] TraceId: 0HNQLBNH8DA4V:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":10005,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":10006,"name":"terst","description":"test","price":0.1,"stock":10,"categoryId":2,"categoryName":"Giyim"},{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":14,"name":"Ürün 10","description":"Ürün 10 açıklaması","price":13480,"stock":805,"categoryId":9,"categoryName":"Otomotiv"},{"id":104,"name":"Ürün 100","description":"Ürün 100 açıklaması","price":10924,"stock":671,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":1004,"name":"Ürün 1000","description":"Ürün 1000 açıklaması","price":29230,"stock":304,"categoryId":4,"categoryName":"Spor"},{"id":10004,"name":"Ürün 10000","description":"Ürün 10000 açıklaması","price":16848,"stock":42,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":1005,"name":"Ürün 1001","description":"Ürün 1001 açıklaması","price":33910,"stock":687,"categoryId":3,"categoryName":"Ev ve Yaşam"}],"page":1,"pageSize":8,"totalCount":10002,"totalPages":1251,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-08 22:10:30.189 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=4&SortDirection=desc&SortBy=id - 200 null application/json; charset=utf-8 346.5007ms
+2026-12-08 22:10:30.190 +03:00 [INF] TraceId: 0HNQLBNH8DA4V:00000001 | HTTP GET /api/products responded 200 in 324 ms | RequestBody: 
+2026-12-08 22:10:30.192 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=8&SortDirection=asc&SortBy=name - 200 null application/json; charset=utf-8 349.5504ms
+2026-12-08 22:12:44.401 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/register - application/json 86
+2026-12-08 22:12:44.416 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:12:44.440 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(CommerceAPI.Application.DTOs.Auth.RegisterDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:44.474 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:44.488 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.BadRequestObjectResult in 13.4712ms.
+2026-12-08 22:12:44.488 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.UserResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:12:44.494 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) in 53.651ms
+2026-12-08 22:12:44.494 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:12:44.494 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/register - 400 null application/json; charset=utf-8 93.0306ms
+2026-12-08 22:12:44.510 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/auth/me - null null
+2026-12-08 22:12:44.523 +03:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-12-08 22:12:44.528 +03:00 [INF] AuthenticationScheme: Bearer was challenged.
+2026-12-08 22:12:44.528 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/auth/me - 401 0 null 17.887ms
+2026-12-08 22:12:44.539 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/login - application/json 33
+2026-12-08 22:12:44.540 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:12:44.543 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(CommerceAPI.Application.DTOs.Auth.LoginDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:44.545 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:44.603 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-08 22:12:44.603 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 58.4864ms.
+2026-12-08 22:12:44.604 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:12:44.604 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) in 60.3723ms
+2026-12-08 22:12:44.604 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:12:44.604 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/login - 401 null application/json; charset=utf-8 64.6881ms
+2026-12-08 22:12:50.302 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/register - application/json 157
+2026-12-08 22:12:50.303 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:12:50.303 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(CommerceAPI.Application.DTOs.Auth.RegisterDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:50.305 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:50.317 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE u."Email" = @email)
+2026-12-08 22:12:50.505 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?', @p2='?', @p3='?' (DbType = Boolean), @p4='?', @p5='?', @p6='?', @p7='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("CreatedAt", "Email", "FirstName", "IsActive", "LastName", "PasswordHash", "Role", "UpdatedAt")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+RETURNING "Id";
+2026-12-08 22:12:50.524 +03:00 [INF] New user registered. UserId: 2
+2026-12-08 22:12:50.525 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.ObjectResult in 219.9651ms.
+2026-12-08 22:12:50.525 +03:00 [INF] Executing ObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.UserResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:12:50.528 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) in 224.1141ms
+2026-12-08 22:12:50.528 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:12:50.528 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/register - 201 null application/json; charset=utf-8 225.9213ms
+2026-12-08 22:12:50.593 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/register - application/json 157
+2026-12-08 22:12:50.594 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:12:50.594 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(CommerceAPI.Application.DTOs.Auth.RegisterDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:50.594 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:50.599 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE u."Email" = @email)
+2026-12-08 22:12:50.599 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.ConflictObjectResult in 5.0102ms.
+2026-12-08 22:12:50.599 +03:00 [INF] Executing ConflictObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.UserResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:12:50.599 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) in 5.6766ms
+2026-12-08 22:12:50.599 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:12:50.599 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/register - 409 null application/json; charset=utf-8 6.2109ms
+2026-12-08 22:12:50.610 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/login - application/json 79
+2026-12-08 22:12:50.610 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:12:50.611 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(CommerceAPI.Application.DTOs.Auth.LoginDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:50.611 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:50.613 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-08 22:12:50.696 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("CreatedAt", "ExpiresAt", "RevokedAt", "TokenHash", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2026-12-08 22:12:50.698 +03:00 [INF] User logged in successfully. UserId: 2
+2026-12-08 22:12:50.699 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 87.5448ms.
+2026-12-08 22:12:50.699 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:12:50.700 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) in 88.9248ms
+2026-12-08 22:12:50.700 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:12:50.700 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/login - 200 null application/json; charset=utf-8 89.4133ms
+2026-12-08 22:12:50.757 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/auth/me - null null
+2026-12-08 22:12:50.785 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api)'
+2026-12-08 22:12:50.785 +03:00 [INF] Route matched with {action = "Me", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Me() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:50.786 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:50.787 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 0.6702ms.
+2026-12-08 22:12:50.787 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`3[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-08 22:12:50.790 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api) in 4.0248ms
+2026-12-08 22:12:50.790 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api)'
+2026-12-08 22:12:50.790 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/auth/me - 200 null application/json; charset=utf-8 33.0632ms
+2026-12-08 22:12:50.799 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null null
+2026-12-08 22:12:50.799 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:12:50.800 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:50.800 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:50.804 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@tokenHash='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."CreatedAt", r."ExpiresAt", r."RevokedAt", r."TokenHash", r."UserId", u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "RefreshTokens" AS r
+INNER JOIN "Users" AS u ON r."UserId" = u."Id"
+WHERE r."TokenHash" = @tokenHash
+LIMIT 1
+2026-12-08 22:12:50.819 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = DateTime), @id='?' (DbType = Int32), @now='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "RefreshTokens" AS r
+SET "RevokedAt" = @p
+WHERE r."Id" = @id AND r."RevokedAt" IS NULL AND r."ExpiresAt" > @now
+2026-12-08 22:12:50.825 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("CreatedAt", "ExpiresAt", "RevokedAt", "TokenHash", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2026-12-08 22:12:50.835 +03:00 [INF] Token refreshed successfully. UserId: 2
+2026-12-08 22:12:50.835 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 34.868ms.
+2026-12-08 22:12:50.835 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:12:50.835 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 35.5135ms
+2026-12-08 22:12:50.835 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:12:50.835 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 200 null application/json; charset=utf-8 36.1256ms
+2026-12-08 22:12:50.869 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/login - application/json 79
+2026-12-08 22:12:50.869 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:12:50.869 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(CommerceAPI.Application.DTOs.Auth.LoginDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:50.870 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:50.872 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-08 22:12:50.910 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 40.3039ms.
+2026-12-08 22:12:50.910 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:12:50.911 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) in 41.211ms
+2026-12-08 22:12:50.911 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:12:50.911 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/login - 401 null application/json; charset=utf-8 41.8337ms
+2026-12-08 22:12:50.921 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/logout - null null
+2026-12-08 22:12:50.921 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api)'
+2026-12-08 22:12:50.921 +03:00 [INF] Route matched with {action = "Logout", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Logout() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:50.921 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:50.924 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@tokenHash='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."CreatedAt", r."ExpiresAt", r."RevokedAt", r."TokenHash", r."UserId", u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "RefreshTokens" AS r
+INNER JOIN "Users" AS u ON r."UserId" = u."Id"
+WHERE r."TokenHash" = @tokenHash
+LIMIT 1
+2026-12-08 22:12:50.927 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = DateTime), @id='?' (DbType = Int32), @now='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "RefreshTokens" AS r
+SET "RevokedAt" = @p
+WHERE r."Id" = @id AND r."RevokedAt" IS NULL AND r."ExpiresAt" > @now
+2026-12-08 22:12:50.927 +03:00 [INF] User logged out successfully. UserId: 2
+2026-12-08 22:12:50.927 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 5.568ms.
+2026-12-08 22:12:50.927 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Object, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-08 22:12:50.927 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api) in 6.0952ms
+2026-12-08 22:12:50.927 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api)'
+2026-12-08 22:12:50.927 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/logout - 200 null application/json; charset=utf-8 6.6002ms
+2026-12-08 22:12:50.938 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null null
+2026-12-08 22:12:50.939 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:12:50.939 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:12:50.939 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:12:50.939 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 0.0257ms.
+2026-12-08 22:12:50.939 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:12:50.939 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 0.6755ms
+2026-12-08 22:12:50.939 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:12:50.939 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 1.1559ms
+2026-12-08 22:18:37.966 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null 0
+2026-12-08 22:18:37.966 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=8&SortDirection=asc&SortBy=name - null null
+2026-12-08 22:18:37.967 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=4&SortDirection=desc&SortBy=id - null null
+2026-12-08 22:18:37.973 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:18:37.973 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:18:37.974 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Application.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-08 22:18:37.975 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:18:37.976 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Application.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-08 22:18:37.977 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:18:37.980 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:18:37.982 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 1.141ms.
+2026-12-08 22:18:37.985 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:18:37.986 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 9.3841ms
+2026-12-08 22:18:37.987 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:18:37.987 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 21.5249ms
+2026-12-08 22:18:37.992 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:18:37.992 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:18:38.070 +03:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-08 22:18:38.070 +03:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-08 22:18:38.081 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Id" DESC
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Id" DESC
+2026-12-08 22:18:38.082 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 89.7465ms.
+2026-12-08 22:18:38.083 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.PagedResponse`1[[CommerceAPI.Application.DTOs.ProductResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:18:38.083 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 106.4929ms
+2026-12-08 22:18:38.083 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:18:38.083 +03:00 [INF] TraceId: 0HNQLBNH8DA5E:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":10006,"name":"terst","description":"test","price":0.1,"stock":10,"categoryId":2,"categoryName":"Giyim"},{"id":10005,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":10004,"name":"Ürün 10000","description":"Ürün 10000 açıklaması","price":16848,"stock":42,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":10003,"name":"Ürün 9999","description":"Ürün 9999 açıklaması","price":32744,"stock":36,"categoryId":10,"categoryName":"Aksesuar"}],"page":1,"pageSize":4,"totalCount":10002,"totalPages":2501,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-08 22:18:38.086 +03:00 [INF] TraceId: 0HNQLBNH8DA5E:00000001 | HTTP GET /api/products responded 200 in 118 ms | RequestBody: 
+2026-12-08 22:18:38.087 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=4&SortDirection=desc&SortBy=id - 200 null application/json; charset=utf-8 120.6145ms
+2026-12-08 22:18:38.095 +03:00 [INF] Executed DbCommand (23ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Name"
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Name"
+2026-12-08 22:18:38.096 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 101.1727ms.
+2026-12-08 22:18:38.096 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.PagedResponse`1[[CommerceAPI.Application.DTOs.ProductResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:18:38.096 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 119.574ms
+2026-12-08 22:18:38.096 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:18:38.096 +03:00 [INF] TraceId: 0HNQLBNH8DA5D:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":10005,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":10006,"name":"terst","description":"test","price":0.1,"stock":10,"categoryId":2,"categoryName":"Giyim"},{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":14,"name":"Ürün 10","description":"Ürün 10 açıklaması","price":13480,"stock":805,"categoryId":9,"categoryName":"Otomotiv"},{"id":104,"name":"Ürün 100","description":"Ürün 100 açıklaması","price":10924,"stock":671,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":1004,"name":"Ürün 1000","description":"Ürün 1000 açıklaması","price":29230,"stock":304,"categoryId":4,"categoryName":"Spor"},{"id":10004,"name":"Ürün 10000","description":"Ürün 10000 açıklaması","price":16848,"stock":42,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":1005,"name":"Ürün 1001","description":"Ürün 1001 açıklaması","price":33910,"stock":687,"categoryId":3,"categoryName":"Ev ve Yaşam"}],"page":1,"pageSize":8,"totalCount":10002,"totalPages":1251,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-08 22:18:38.096 +03:00 [INF] TraceId: 0HNQLBNH8DA5D:00000001 | HTTP GET /api/products responded 200 in 128 ms | RequestBody: 
+2026-12-08 22:18:38.097 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=8&SortDirection=asc&SortBy=name - 200 null application/json; charset=utf-8 131.102ms
+2026-12-08 22:19:02.973 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null 0
+2026-12-08 22:19:02.985 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:19:02.986 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:19:02.992 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:19:02.993 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 0.6725ms.
+2026-12-08 22:19:02.996 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:19:02.997 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 10.6421ms
+2026-12-08 22:19:02.997 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:19:03.000 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 27.0667ms
+2026-12-08 22:20:20.164 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null 0
+2026-12-08 22:20:20.185 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:20:20.187 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:20:20.189 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:20:20.190 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 0.1806ms.
+2026-12-08 22:20:20.190 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:20:20.191 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 4.0686ms
+2026-12-08 22:20:20.191 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:20:20.191 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 27.2453ms
+2026-12-08 22:20:30.425 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/register - application/json 154
+2026-12-08 22:20:30.427 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:20:30.428 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(CommerceAPI.Application.DTOs.Auth.RegisterDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:20:30.431 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:20:30.441 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE u."Email" = @email)
+2026-12-08 22:20:30.493 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?', @p2='?', @p3='?' (DbType = Boolean), @p4='?', @p5='?', @p6='?', @p7='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("CreatedAt", "Email", "FirstName", "IsActive", "LastName", "PasswordHash", "Role", "UpdatedAt")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+RETURNING "Id";
+2026-12-08 22:20:30.494 +03:00 [INF] New user registered. UserId: 3
+2026-12-08 22:20:30.494 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.ObjectResult in 62.4822ms.
+2026-12-08 22:20:30.494 +03:00 [INF] Executing ObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.UserResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:20:30.494 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) in 66.2558ms
+2026-12-08 22:20:30.494 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:20:30.494 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/register - 201 null application/json; charset=utf-8 69.2697ms
+2026-12-08 22:20:38.652 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/login - application/json 75
+2026-12-08 22:20:38.653 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:20:38.653 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(CommerceAPI.Application.DTOs.Auth.LoginDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:20:38.655 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:20:38.660 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-08 22:20:38.722 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 66.8737ms.
+2026-12-08 22:20:38.722 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:20:38.723 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) in 69.1857ms
+2026-12-08 22:20:38.723 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:20:38.723 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/login - 401 null application/json; charset=utf-8 70.498ms
+2026-12-08 22:20:43.606 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/login - application/json 75
+2026-12-08 22:20:43.607 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:20:43.607 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(CommerceAPI.Application.DTOs.Auth.LoginDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:20:43.607 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:20:43.612 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-08 22:20:43.663 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("CreatedAt", "ExpiresAt", "RevokedAt", "TokenHash", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2026-12-08 22:20:43.663 +03:00 [INF] User logged in successfully. UserId: 3
+2026-12-08 22:20:43.664 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 56.1265ms.
+2026-12-08 22:20:43.664 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:20:43.664 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api) in 56.8653ms
+2026-12-08 22:20:43.664 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Login (CommerceAPI.Api)'
+2026-12-08 22:20:43.664 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/login - 200 null application/json; charset=utf-8 57.4916ms
+2026-12-08 22:20:44.017 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=4&SortDirection=desc&SortBy=id - null null
+2026-12-08 22:20:44.017 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=8&SortDirection=asc&SortBy=name - null null
+2026-12-08 22:20:44.020 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:20:44.020 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:20:44.020 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Application.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-08 22:20:44.020 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Application.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-08 22:20:44.022 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:20:44.022 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:20:44.028 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-08 22:20:44.028 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-08 22:20:44.049 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Id" DESC
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Id" DESC
+2026-12-08 22:20:44.053 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 30.8581ms.
+2026-12-08 22:20:44.053 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.PagedResponse`1[[CommerceAPI.Application.DTOs.ProductResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:20:44.054 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 33.0234ms
+2026-12-08 22:20:44.056 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:20:44.056 +03:00 [INF] TraceId: 0HNQLBNH8DA5L:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":10006,"name":"terst","description":"test","price":0.1,"stock":10,"categoryId":2,"categoryName":"Giyim"},{"id":10005,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":10004,"name":"Ürün 10000","description":"Ürün 10000 açıklaması","price":16848,"stock":42,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":10003,"name":"Ürün 9999","description":"Ürün 9999 açıklaması","price":32744,"stock":36,"categoryId":10,"categoryName":"Aksesuar"}],"page":1,"pageSize":4,"totalCount":10002,"totalPages":2501,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-08 22:20:44.056 +03:00 [INF] TraceId: 0HNQLBNH8DA5L:00000001 | HTTP GET /api/products responded 200 in 37 ms | RequestBody: 
+2026-12-08 22:20:44.056 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=4&SortDirection=desc&SortBy=id - 200 null application/json; charset=utf-8 39.6434ms
+2026-12-08 22:20:44.059 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Name"
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Name"
+2026-12-08 22:20:44.059 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 37.0905ms.
+2026-12-08 22:20:44.060 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.PagedResponse`1[[CommerceAPI.Application.DTOs.ProductResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:20:44.060 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 39.3683ms
+2026-12-08 22:20:44.060 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:20:44.060 +03:00 [INF] TraceId: 0HNQLBNH8DA5K:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":10005,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":10006,"name":"terst","description":"test","price":0.1,"stock":10,"categoryId":2,"categoryName":"Giyim"},{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":14,"name":"Ürün 10","description":"Ürün 10 açıklaması","price":13480,"stock":805,"categoryId":9,"categoryName":"Otomotiv"},{"id":104,"name":"Ürün 100","description":"Ürün 100 açıklaması","price":10924,"stock":671,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":1004,"name":"Ürün 1000","description":"Ürün 1000 açıklaması","price":29230,"stock":304,"categoryId":4,"categoryName":"Spor"},{"id":10004,"name":"Ürün 10000","description":"Ürün 10000 açıklaması","price":16848,"stock":42,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":1005,"name":"Ürün 1001","description":"Ürün 1001 açıklaması","price":33910,"stock":687,"categoryId":3,"categoryName":"Ev ve Yaşam"}],"page":1,"pageSize":8,"totalCount":10002,"totalPages":1251,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-08 22:20:44.061 +03:00 [INF] TraceId: 0HNQLBNH8DA5K:00000001 | HTTP GET /api/products responded 200 in 41 ms | RequestBody: 
+2026-12-08 22:20:44.061 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=8&SortDirection=asc&SortBy=name - 200 null application/json; charset=utf-8 44.1554ms
+2026-12-08 22:20:51.841 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null 0
+2026-12-08 22:20:51.842 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:20:51.842 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:20:51.843 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:20:51.851 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@tokenHash='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."CreatedAt", r."ExpiresAt", r."RevokedAt", r."TokenHash", r."UserId", u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "RefreshTokens" AS r
+INNER JOIN "Users" AS u ON r."UserId" = u."Id"
+WHERE r."TokenHash" = @tokenHash
+LIMIT 1
+2026-12-08 22:20:51.861 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@p='?' (DbType = DateTime), @id='?' (DbType = Int32), @now='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "RefreshTokens" AS r
+SET "RevokedAt" = @p
+WHERE r."Id" = @id AND r."RevokedAt" IS NULL AND r."ExpiresAt" > @now
+2026-12-08 22:20:51.865 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("CreatedAt", "ExpiresAt", "RevokedAt", "TokenHash", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2026-12-08 22:20:51.872 +03:00 [INF] Token refreshed successfully. UserId: 3
+2026-12-08 22:20:51.873 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 28.3469ms.
+2026-12-08 22:20:51.873 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:20:51.874 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 31.4227ms
+2026-12-08 22:20:51.874 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:20:51.874 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 200 null application/json; charset=utf-8 32.9986ms
+2026-12-08 22:20:52.185 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/auth/me - null null
+2026-12-08 22:20:52.186 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api)'
+2026-12-08 22:20:52.187 +03:00 [INF] Route matched with {action = "Me", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Me() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:20:52.187 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:20:52.187 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 0.0137ms.
+2026-12-08 22:20:52.187 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`3[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-08 22:20:52.187 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api) in 0.4706ms
+2026-12-08 22:20:52.187 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Me (CommerceAPI.Api)'
+2026-12-08 22:20:52.187 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/auth/me - 200 null application/json; charset=utf-8 1.8947ms
+2026-12-08 22:21:09.056 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/logout - null 0
+2026-12-08 22:21:09.063 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api)'
+2026-12-08 22:21:09.065 +03:00 [INF] Route matched with {action = "Logout", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Logout() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:21:09.068 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:21:09.084 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@tokenHash='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."CreatedAt", r."ExpiresAt", r."RevokedAt", r."TokenHash", r."UserId", u."Id", u."CreatedAt", u."Email", u."FirstName", u."IsActive", u."LastName", u."PasswordHash", u."Role", u."UpdatedAt"
+FROM "RefreshTokens" AS r
+INNER JOIN "Users" AS u ON r."UserId" = u."Id"
+WHERE r."TokenHash" = @tokenHash
+LIMIT 1
+2026-12-08 22:21:09.088 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = DateTime), @id='?' (DbType = Int32), @now='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "RefreshTokens" AS r
+SET "RevokedAt" = @p
+WHERE r."Id" = @id AND r."RevokedAt" IS NULL AND r."ExpiresAt" > @now
+2026-12-08 22:21:09.088 +03:00 [INF] User logged out successfully. UserId: 3
+2026-12-08 22:21:09.089 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 20.3234ms.
+2026-12-08 22:21:09.089 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Object, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-08 22:21:09.089 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api) in 24.0899ms
+2026-12-08 22:21:09.089 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Logout (CommerceAPI.Api)'
+2026-12-08 22:21:09.090 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/logout - 200 null application/json; charset=utf-8 33.5779ms
+2026-12-08 22:21:14.484 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null 0
+2026-12-08 22:21:14.485 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:21:14.485 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:21:14.486 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:21:14.486 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 0.0549ms.
+2026-12-08 22:21:14.486 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:21:14.486 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 1.1958ms
+2026-12-08 22:21:14.487 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:21:14.487 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 2.8198ms
+2026-12-08 22:21:22.018 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null 0
+2026-12-08 22:21:22.019 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:21:22.019 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:21:22.020 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:21:22.020 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 0.0328ms.
+2026-12-08 22:21:22.020 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:21:22.021 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 1.591ms
+2026-12-08 22:21:22.021 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:21:22.021 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 2.7571ms
+2026-12-08 22:21:28.491 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/register - application/json 154
+2026-12-08 22:21:28.491 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:21:28.492 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(CommerceAPI.Application.DTOs.Auth.RegisterDto) on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:21:28.493 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:21:28.496 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE u."Email" = @email)
+2026-12-08 22:21:28.497 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.ConflictObjectResult in 3.3042ms.
+2026-12-08 22:21:28.498 +03:00 [INF] Executing ConflictObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.UserResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:21:28.498 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api) in 5.8975ms
+2026-12-08 22:21:28.498 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Register (CommerceAPI.Api)'
+2026-12-08 22:21:28.499 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/register - 409 null application/json; charset=utf-8 7.8614ms
+2026-12-08 22:22:00.920 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null 0
+2026-12-08 22:22:00.941 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:22:00.943 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:22:01.030 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:22:01.031 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 0.1936ms.
+2026-12-08 22:22:01.034 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:22:01.035 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 9.4142ms
+2026-12-08 22:22:01.035 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:22:01.036 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 116.4585ms
+2026-12-08 22:22:01.153 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5066/api/auth/refresh - null 0
+2026-12-08 22:22:01.153 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:22:01.153 +03:00 [INF] Route matched with {action = "Refresh", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Refresh() on controller CommerceAPI.Api.Controllers.AuthController (CommerceAPI.Api).
+2026-12-08 22:22:01.155 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:22:01.156 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.UnauthorizedObjectResult in 0.3543ms.
+2026-12-08 22:22:01.156 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.Auth.AuthResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:22:01.156 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api) in 3.2333ms
+2026-12-08 22:22:01.157 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.AuthController.Refresh (CommerceAPI.Api)'
+2026-12-08 22:22:01.157 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5066/api/auth/refresh - 401 null application/json; charset=utf-8 4.1863ms
+2026-12-08 22:22:01.972 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=8&SortDirection=asc&SortBy=name - null null
+2026-12-08 22:22:01.972 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=4&SortDirection=desc&SortBy=id - null null
+2026-12-08 22:22:01.973 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:22:01.973 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:22:01.974 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Application.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-08 22:22:01.974 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Application.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-08 22:22:01.977 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:22:01.977 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-08 22:22:02.005 +03:00 [INF] Executed DbCommand (23ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-08 22:22:02.005 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-08 22:22:02.010 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Id" DESC
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Id" DESC
+2026-12-08 22:22:02.010 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 32.6949ms.
+2026-12-08 22:22:02.012 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.PagedResponse`1[[CommerceAPI.Application.DTOs.ProductResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:22:02.012 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 38.2596ms
+2026-12-08 22:22:02.013 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:22:02.013 +03:00 [INF] TraceId: 0HNQLBNH8DA5V:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":10006,"name":"terst","description":"test","price":0.1,"stock":10,"categoryId":2,"categoryName":"Giyim"},{"id":10005,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":10004,"name":"Ürün 10000","description":"Ürün 10000 açıklaması","price":16848,"stock":42,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":10003,"name":"Ürün 9999","description":"Ürün 9999 açıklaması","price":32744,"stock":36,"categoryId":10,"categoryName":"Aksesuar"}],"page":1,"pageSize":4,"totalCount":10002,"totalPages":2501,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-08 22:22:02.013 +03:00 [INF] TraceId: 0HNQLBNH8DA5V:00000001 | HTTP GET /api/products responded 200 in 40 ms | RequestBody: 
+2026-12-08 22:22:02.014 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=4&SortDirection=desc&SortBy=id - 200 null application/json; charset=utf-8 41.6854ms
+2026-12-08 22:22:02.015 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Name"
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Name"
+2026-12-08 22:22:02.015 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 37.171ms.
+2026-12-08 22:22:02.015 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Application.DTOs.PagedResponse`1[[CommerceAPI.Application.DTOs.ProductResponseDto, CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 22:22:02.016 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 41.582ms
+2026-12-08 22:22:02.016 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-08 22:22:02.016 +03:00 [INF] TraceId: 0HNQLBNH8DA5U:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":10005,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":10006,"name":"terst","description":"test","price":0.1,"stock":10,"categoryId":2,"categoryName":"Giyim"},{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":14,"name":"Ürün 10","description":"Ürün 10 açıklaması","price":13480,"stock":805,"categoryId":9,"categoryName":"Otomotiv"},{"id":104,"name":"Ürün 100","description":"Ürün 100 açıklaması","price":10924,"stock":671,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":1004,"name":"Ürün 1000","description":"Ürün 1000 açıklaması","price":29230,"stock":304,"categoryId":4,"categoryName":"Spor"},{"id":10004,"name":"Ürün 10000","description":"Ürün 10000 açıklaması","price":16848,"stock":42,"categoryId":3,"categoryName":"Ev ve Yaşam"},{"id":1005,"name":"Ürün 1001","description":"Ürün 1001 açıklaması","price":33910,"stock":687,"categoryId":3,"categoryName":"Ev ve Yaşam"}],"page":1,"pageSize":8,"totalCount":10002,"totalPages":1251,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-08 22:22:02.018 +03:00 [INF] TraceId: 0HNQLBNH8DA5U:00000001 | HTTP GET /api/products responded 200 in 45 ms | RequestBody: 
+2026-12-08 22:22:02.018 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5066/api/products?Page=1&PageSize=8&SortDirection=asc&SortBy=name - 200 null application/json; charset=utf-8 46.2573ms

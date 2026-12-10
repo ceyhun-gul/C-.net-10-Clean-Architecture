@@ -3,6 +3,7 @@ using CommerceAPI.Application.Interfaces;
 using CommerceAPI.Application.Interfaces.Repositories;
 using CommerceAPI.Application.Interfaces.Security;
 using CommerceAPI.Application.Interfaces.Services;
+using CommerceAPI.Domain.Constants;
 using CommerceAPI.Domain.Entities;
 using Microsoft.Extensions.Logging;
 
@@ -61,7 +62,7 @@ public class AuthService : IAuthService
             LastName = dto.LastName.Trim(),
             Email = email,
             PasswordHash = _passwordHasher.Hash(dto.Password),
-            Role = "Customer",
+            Role = Roles.Customer,
             IsActive = true,
             CreatedAt = DateTime.UtcNow
         };

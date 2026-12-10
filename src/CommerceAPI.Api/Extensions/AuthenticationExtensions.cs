@@ -1,5 +1,7 @@
 using System.Security.Claims;
 using System.Text;
+using CommerceAPI.Application.Constants;
+using CommerceAPI.Domain.Constants;
 using CommerceAPI.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -46,7 +48,30 @@ public static class AuthenticationExtensions
                 };
             });
 
-        services.AddAuthorization();
+        services.AddAuthorization(options =>
+
+        {
+            options.AddPolicy(Policies.AdminOnly, policy =>
+                policy.RequireRole(Roles.Admin));
+
+            options.AddPolicy(Policies.CustomerOnly, policy =>
+                policy.RequireRole(Roles.Customer));
+
+            options.AddPolicy(Policies.ManageProducts, policy =>
+                policy.RequireRole(Roles.Admin));
+
+            options.AddPolicy(Policies.CreateProduct, policy =>
+                policy.RequireClaim(
+                    Permissions.ClaimType, Permissions.ProductCreate));
+
+            options.AddPolicy(Policies.UpdateProduct, policy =>
+                policy.RequireClaim(
+                    Permissions.ClaimType, Permissions.ProductUpdate));
+
+            options.AddPolicy(Policies.DeleteProduct, policy =>
+                policy.RequireClaim(
+                    Permissions.ClaimType, Permissions.ProductDelete));
+        });
 
         return services;
     }

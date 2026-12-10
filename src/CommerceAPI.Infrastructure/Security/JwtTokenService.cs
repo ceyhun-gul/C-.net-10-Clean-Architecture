@@ -2,6 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using CommerceAPI.Application.Interfaces.Security;
+using CommerceAPI.Domain.Constants;
 using CommerceAPI.Domain.Entities;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
@@ -29,6 +30,18 @@ public class JwtTokenService : IJwtTokenService
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(ClaimTypes.Role, user.Role)
         };
+        if (user.Role == Roles.Admin)
+
+        {
+            claims.Add(new Claim(
+                Permissions.ClaimType, Permissions.ProductCreate));
+
+            claims.Add(new Claim(
+                Permissions.ClaimType, Permissions.ProductUpdate));
+
+            claims.Add(new Claim(
+                Permissions.ClaimType, Permissions.ProductDelete));
+        }
 
         var securityKey = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(_jwtSettings.SecretKey)
