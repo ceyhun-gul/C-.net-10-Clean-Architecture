@@ -16,4 +16,8 @@ public interface IProductRepository
     Task<PagedResponse<ProductResponseDto>> GetAllProductsAsync(
         ProductFilterDto filter
     );
+
+    Task<bool> DecreaseStockAsync(int productId, int quantity);
+
+    Task<bool> IncreaseStockAsync(int productId, int quantity);
 }

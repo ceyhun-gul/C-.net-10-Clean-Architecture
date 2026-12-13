@@ -69,5 +69,42 @@
     "/Users/ceyhungul/.nuget/packages/system.text.encodings.web/11.0.0/system.text.encodings.web.11.0.0.nupkg.sha512",
     "/Users/ceyhungul/.nuget/packages/system.text.json/11.0.0/system.text.json.11.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/CommerceAPI.Api.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/CommerceAPI.Api.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'System.Text.Json' 11.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/CommerceAPI.Api.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/CommerceAPI.Api.csproj",
+      "libraryId": "System.Text.Json",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'System.Text.Json' 11.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-mr7c-36pq-2g89",
+      "projectPath": "/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/CommerceAPI.Api.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/CommerceAPI.Api.csproj",
+      "libraryId": "System.Text.Json",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

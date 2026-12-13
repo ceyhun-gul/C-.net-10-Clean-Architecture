@@ -49,7 +49,7 @@ public static class OpenApiExtensions
                         new OpenApiSecurityRequirement
                         {
                             [new OpenApiSecuritySchemeReference(
-                                "Bearer")] = []
+                                "Bearer", context.Document)] = []
                         });
                 }
 

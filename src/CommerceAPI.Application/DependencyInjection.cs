@@ -14,6 +14,8 @@ public static class DependencyInjection
         services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<ICartService, CartService>();
+        services.AddScoped<IOrderService, OrderService>();
         return services;
     }
 }

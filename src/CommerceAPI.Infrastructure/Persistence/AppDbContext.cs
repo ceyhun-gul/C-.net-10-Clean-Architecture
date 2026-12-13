@@ -15,6 +15,14 @@ public class AppDbContext : DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<RefreshToken> RefreshTokens { get; set; }
 
+    public DbSet<Cart> Carts { get; set; }
+
+    public DbSet<CartItem> CartItems { get; set; }
+
+    public DbSet<Order> Orders { get; set; }
+
+    public DbSet<OrderItem> OrderItems { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
 
     {
@@ -85,6 +93,116 @@ public class AppDbContext : DbContext
             entity.Property(u => u.Role)
                 .IsRequired()
                 .HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<Cart>(entity =>
+
+        {
+            entity.HasOne(x => x.User)
+                .WithOne(x => x.Cart)
+                .HasForeignKey<Cart>(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(x => x.UserId)
+                .IsUnique();
+        });
+        modelBuilder.Entity<CartItem>(entity =>
+
+        {
+            entity.HasOne(x => x.Cart)
+                .WithMany(x => x.CartItems)
+                .HasForeignKey(x => x.CartId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(x => x.Product)
+                .WithMany(x => x.CartItems)
+                .HasForeignKey(x => x.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(x => new
+
+            {
+                x.CartId,
+
+                x.ProductId
+            }).IsUnique();
+
+            entity.ToTable(table =>
+                table.HasCheckConstraint(
+                    "CK_CartItems_Quantity",
+                    "\"Quantity\" > 0"));
+        });
+        modelBuilder.Entity<Order>(entity =>
+
+        {
+            entity.Property(x => x.OrderNumber)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            entity.HasIndex(x => x.OrderNumber)
+                .IsUnique();
+
+            entity.Property(x => x.TotalAmount)
+                .HasPrecision(18, 2);
+
+            entity.Property(x => x.Status)
+                .HasConversion<string>()
+                .HasMaxLength(30)
+                .IsRequired();
+
+            entity.HasOne(x => x.User)
+                .WithMany(x => x.Orders)
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(x => new
+
+            {
+                x.UserId,
+
+                x.CreatedAt
+            });
+
+            entity.HasIndex(x => x.Status);
+
+            entity.ToTable(table =>
+                table.HasCheckConstraint(
+                    "CK_Orders_TotalAmount",
+                    "\"TotalAmount\" >= 0"));
+        });
+        modelBuilder.Entity<OrderItem>(entity =>
+
+        {
+            entity.Property(x => x.ProductName)
+                .IsRequired()
+                .HasMaxLength(250);
+
+            entity.Property(x => x.UnitPrice)
+                .HasPrecision(18, 2);
+
+            entity.Ignore(x => x.TotalPrice);
+
+            entity.HasOne(x => x.Order)
+                .WithMany(x => x.OrderItems)
+                .HasForeignKey(x => x.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(x => x.Product)
+                .WithMany(x => x.OrderItems)
+                .HasForeignKey(x => x.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.ToTable(table =>
+
+            {
+                table.HasCheckConstraint(
+                    "CK_OrderItems_Quantity",
+                    "\"Quantity\" > 0");
+
+                table.HasCheckConstraint(
+                    "CK_OrderItems_UnitPrice",
+                    "\"UnitPrice\" >= 0");
+            });
         });
     }
 }

@@ -1,4 +1,5 @@
 using CommerceAPI.Api.DTOs;
+using CommerceAPI.Application.Exceptions;
 
 namespace CommerceAPI.Api.Middlewares;
 
@@ -28,6 +29,27 @@ public class ExceptionMiddleware
         {
             _logger.LogError(ex, "Beklenmeyen bir hata oluştu.");
             context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            var statusCode = ex switch
+
+            {
+                ArgumentException =>
+                    StatusCodes.Status400BadRequest,
+
+                UnauthorizedAccessException =>
+                    StatusCodes.Status401Unauthorized,
+
+                KeyNotFoundException =>
+                    StatusCodes.Status404NotFound,
+
+                ConflictException =>
+                    StatusCodes.Status409Conflict,
+
+                ForbiddenException => StatusCodes.Status403Forbidden,
+
+                _ => StatusCodes.Status500InternalServerError
+            };
+
+            context.Response.StatusCode = statusCode;
 
             context.Response.ContentType = "application/json";
 

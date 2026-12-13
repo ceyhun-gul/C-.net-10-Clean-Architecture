@@ -115,4 +115,46 @@ public class ProductRepository : IProductRepository
         };
         return response;
     }
+
+    public async Task<bool> DecreaseStockAsync(
+        int productId,
+        int quantity)
+
+    {
+        if (quantity <= 0)
+
+            throw new ArgumentException(
+                "Miktar sıfırdan büyük olmalıdır.");
+
+        var affectedRows = await _context.Products
+            .Where(x =>
+                x.Id == productId &&
+                x.Stock >= quantity)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(
+                    x => x.Stock,
+                    x => x.Stock - quantity));
+
+        return affectedRows > 0;
+    }
+
+    public async Task<bool> IncreaseStockAsync(
+        int productId,
+        int quantity)
+
+    {
+        if (quantity <= 0)
+
+            throw new ArgumentException(
+                "Miktar pozitif olmalıdır.");
+
+        var affectedRows = await _context.Products
+            .Where(x => x.Id == productId)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(
+                    x => x.Stock,
+                    x => x.Stock + quantity));
+
+        return affectedRows > 0;
+    }
 }
