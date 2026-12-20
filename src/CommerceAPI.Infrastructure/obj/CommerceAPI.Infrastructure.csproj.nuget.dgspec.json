@@ -748,6 +748,10 @@
               "target": "Package",
               "version": "[10.0.15, )"
             },
+            "Microsoft.Extensions.Caching.StackExchangeRedis": {
+              "target": "Package",
+              "version": "[10.0.15, )"
+            },
             "Microsoft.Extensions.Configuration.Abstractions": {
               "target": "Package",
               "version": "[10.0.15, )"
@@ -763,6 +767,10 @@
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[10.0.4, )"
+            },
+            "StackExchange.Redis": {
+              "target": "Package",
+              "version": "[3.6.0, )"
             },
             "System.IdentityModel.Tokens.Jwt": {
               "target": "Package",

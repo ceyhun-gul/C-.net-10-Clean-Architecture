@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CommerceAPI.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9c3e95d579f304c6052243aa8e2c765a6179ec0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+28fea4bac8c0db8ed85512b324553bafa8893697")]
 [assembly: System.Reflection.AssemblyProductAttribute("CommerceAPI.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CommerceAPI.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

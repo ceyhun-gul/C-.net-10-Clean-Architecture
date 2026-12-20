@@ -1,3 +1,4 @@
+using System.IdentityModel.Tokens.Jwt;
 using CommerceAPI.Api.DTOs;
 using CommerceAPI.Application.DTOs.Auth;
 using CommerceAPI.Application.Interfaces.Services;
@@ -5,6 +6,7 @@ using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using CommerceAPI.Application.Interfaces.Security;
 
 namespace CommerceAPI.Api.Controllers;
 
@@ -15,11 +17,13 @@ public class AuthController : ControllerBase
     private readonly IAuthService _authService;
     private readonly IValidator<RegisterDto> _registerValidator;
     private readonly IValidator<LoginDto> _loginValidator;
+    private readonly ITokenBlacklistService _tokenBlacklistService;
 
     public AuthController(
         IAuthService authService,
         IValidator<RegisterDto> registerValidator,
-        IValidator<LoginDto> loginValidator)
+        IValidator<LoginDto> loginValidator,
+        ITokenBlacklistService tokenBlacklistService)
 
     {
         _authService = authService;
@@ -27,7 +31,41 @@ public class AuthController : ControllerBase
         _registerValidator = registerValidator;
 
         _loginValidator = loginValidator;
+
+        _tokenBlacklistService = tokenBlacklistService;
     }
+
+
+    private async Task RevokeAccessTokenAsync()
+    {
+        if (User.Identity?.IsAuthenticated != true)
+            return;
+
+        var tokenId = User.FindFirstValue(
+            JwtRegisteredClaimNames.Jti);
+
+        var expirationClaim = User.FindFirstValue(
+            JwtRegisteredClaimNames.Exp);
+
+        if (string.IsNullOrWhiteSpace(tokenId))
+            return;
+
+        if (!long.TryParse(expirationClaim, out var expiration))
+            return;
+
+        var expiresAt = DateTimeOffset
+            .FromUnixTimeSeconds(expiration);
+
+        var remainingTime = expiresAt - DateTimeOffset.UtcNow;
+
+        if (remainingTime <= TimeSpan.Zero)
+            return;
+
+        await _tokenBlacklistService.RevokeAsync(
+            tokenId,
+            remainingTime);
+    }
+
 
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)
@@ -221,6 +259,7 @@ public class AuthController : ControllerBase
         if (!string.IsNullOrWhiteSpace(refreshToken))
 
         {
+            await RevokeAccessTokenAsync();
             await _authService.LogoutAsync(refreshToken);
         }
 

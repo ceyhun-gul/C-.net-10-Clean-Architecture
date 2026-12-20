@@ -1,3 +1,4 @@
+using CommerceAPI.Application.Constants;
 using CommerceAPI.Application.DTOs.Order;
 using CommerceAPI.Application.Exceptions;
 using CommerceAPI.Application.Interfaces;
@@ -19,6 +20,7 @@ public class OrderService : IOrderService
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICurrentUserService _currentUserService;
     private readonly ILogger<OrderService> _logger;
+    private readonly ICacheService _cacheService;
 
     public OrderService(
         IOrderRepository orderRepository,
@@ -26,7 +28,7 @@ public class OrderService : IOrderService
         IProductRepository productRepository,
         IUnitOfWork unitOfWork,
         ICurrentUserService currentUserService,
-        ILogger<OrderService> logger)
+        ILogger<OrderService> logger, ICacheService cacheService)
     {
         _orderRepository = orderRepository;
         _cartRepository = cartRepository;
@@ -34,6 +36,7 @@ public class OrderService : IOrderService
         _unitOfWork = unitOfWork;
         _currentUserService = currentUserService;
         _logger = logger;
+        _cacheService = cacheService;
     }
 
     private int GetCurrentUserId()
@@ -41,6 +44,21 @@ public class OrderService : IOrderService
         return _currentUserService.UserId
                ?? throw new UnauthorizedAccessException(
                    "Kullanıcı kimliği bulunamadı.");
+    }
+
+    private async Task InvalidateProductCachesAsync(Order order)
+
+    {
+        var productIds = order.OrderItems
+            .Select(x => x.ProductId)
+            .Distinct();
+
+        foreach (var productId in productIds)
+
+        {
+            await _cacheService.RemoveAsync(
+                CacheKeys.Product(productId));
+        }
     }
 
     private static string GenerateOrderNumber()
@@ -157,6 +175,8 @@ public class OrderService : IOrderService
             await _unitOfWork.SaveChangesAsync();
 
             await _unitOfWork.CommitTransactionAsync();
+
+            await InvalidateProductCachesAsync(order);
 
             _logger.LogInformation(
                 "Order created. OrderId: {OrderId}, UserId: {UserId}",

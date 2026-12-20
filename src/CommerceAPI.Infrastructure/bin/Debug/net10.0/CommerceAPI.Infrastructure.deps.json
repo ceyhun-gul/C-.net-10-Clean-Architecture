@@ -11,10 +11,12 @@
           "CommerceAPI.Application": "1.0.0",
           "CommerceAPI.Domain": "1.0.0",
           "Microsoft.EntityFrameworkCore.Design": "10.0.15",
+          "Microsoft.Extensions.Caching.StackExchangeRedis": "10.0.15",
           "Microsoft.Extensions.Configuration.Abstractions": "10.0.15",
           "Microsoft.Extensions.Identity.Core": "10.0.15",
           "Microsoft.Extensions.Options.ConfigurationExtensions": "10.0.15",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.4",
+          "StackExchange.Redis": "3.6.0",
           "System.IdentityModel.Tokens.Jwt": "8.25.0"
         },
         "runtime": {
@@ -32,7 +34,7 @@
       "FluentValidation.DependencyInjectionExtensions/12.2.0": {
         "dependencies": {
           "FluentValidation": "12.2.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
         },
         "runtime": {
           "lib/net8.0/FluentValidation.DependencyInjectionExtensions.dll": {
@@ -302,7 +304,7 @@
           "Microsoft.CodeAnalysis.Workspaces.Common": "5.0.0",
           "Microsoft.Extensions.DependencyInjection": "10.0.15",
           "Microsoft.Extensions.Logging": "10.0.15",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
           "Microsoft.Extensions.Options": "10.0.15",
           "Microsoft.Extensions.Primitives": "10.0.15",
           "Microsoft.VisualStudio.SolutionPersistence": "1.0.52",
@@ -432,14 +434,28 @@
       "Microsoft.Extensions.Caching.Memory/10.0.15": {
         "dependencies": {
           "Microsoft.Extensions.Caching.Abstractions": "10.0.15",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
           "Microsoft.Extensions.Options": "10.0.15",
           "Microsoft.Extensions.Primitives": "10.0.15"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Caching.Memory.dll": {
             "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008"
+          }
+        }
+      },
+      "Microsoft.Extensions.Caching.StackExchangeRedis/10.0.15": {
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Options": "10.0.15",
+          "StackExchange.Redis": "3.6.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Caching.StackExchangeRedis.dll": {
+            "assemblyVersion": "10.0.15.0",
             "fileVersion": "10.0.1526.53008"
           }
         }
@@ -481,7 +497,7 @@
       },
       "Microsoft.Extensions.DependencyInjection/10.0.15": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.dll": {
@@ -490,11 +506,11 @@
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
+      "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16": {
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008"
+            "fileVersion": "10.0.1626.57010"
           }
         }
       },
@@ -521,7 +537,7 @@
       },
       "Microsoft.Extensions.Diagnostics.Abstractions/10.0.15": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
           "Microsoft.Extensions.Options": "10.0.15"
         },
         "runtime": {
@@ -548,7 +564,7 @@
       "Microsoft.Extensions.Logging/10.0.15": {
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "10.0.15",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
           "Microsoft.Extensions.Options": "10.0.15"
         },
         "runtime": {
@@ -558,20 +574,20 @@
           }
         }
       },
-      "Microsoft.Extensions.Logging.Abstractions/10.0.15": {
+      "Microsoft.Extensions.Logging.Abstractions/10.0.16": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008"
+            "fileVersion": "10.0.1626.57010"
           }
         }
       },
       "Microsoft.Extensions.Options/10.0.15": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
           "Microsoft.Extensions.Primitives": "10.0.15"
         },
         "runtime": {
@@ -585,7 +601,7 @@
         "dependencies": {
           "Microsoft.Extensions.Configuration.Abstractions": "10.0.15",
           "Microsoft.Extensions.Configuration.Binder": "10.0.15",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
           "Microsoft.Extensions.Options": "10.0.15",
           "Microsoft.Extensions.Primitives": "10.0.15"
         },
@@ -637,7 +653,7 @@
       "Microsoft.IdentityModel.Tokens/8.25.0": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.2",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
           "Microsoft.IdentityModel.Logging": "8.25.0"
         },
         "runtime": {
@@ -676,7 +692,7 @@
       },
       "Npgsql/10.0.4": {
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15"
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16"
         },
         "runtime": {
           "lib/net10.0/Npgsql.dll": {
@@ -695,6 +711,27 @@
           "lib/net10.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll": {
             "assemblyVersion": "10.0.4.0",
             "fileVersion": "10.0.4.0"
+          }
+        }
+      },
+      "RESPite/3.6.0": {
+        "runtime": {
+          "lib/net10.0/RESPite.dll": {
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.6.0.25857"
+          }
+        }
+      },
+      "StackExchange.Redis/3.6.0": {
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
+          "RESPite": "3.6.0",
+          "System.IO.Hashing": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/StackExchange.Redis.dll": {
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.6.0.25857"
           }
         }
       },
@@ -778,13 +815,21 @@
           }
         }
       },
+      "System.IO.Hashing/10.0.16": {
+        "runtime": {
+          "lib/net10.0/System.IO.Hashing.dll": {
+            "assemblyVersion": "10.0.0.16",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
       "CommerceAPI.Application/1.0.0": {
         "dependencies": {
           "CommerceAPI.Domain": "1.0.0",
           "FluentValidation": "12.2.0",
           "FluentValidation.DependencyInjectionExtensions": "12.2.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16"
         },
         "runtime": {
           "CommerceAPI.Application.dll": {
@@ -935,6 +980,13 @@
       "path": "microsoft.extensions.caching.memory/10.0.15",
       "hashPath": "microsoft.extensions.caching.memory.10.0.15.nupkg.sha512"
     },
+    "Microsoft.Extensions.Caching.StackExchangeRedis/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7ZI9pkvD5ZKupKBFkF5KzRm6Gn9RYQKC+BINblaOv194zdZFnGnmWNGqg1EEYZ9N7kAftlPNY6ZtGP662MXnbQ==",
+      "path": "microsoft.extensions.caching.stackexchangeredis/10.0.15",
+      "hashPath": "microsoft.extensions.caching.stackexchangeredis.10.0.15.nupkg.sha512"
+    },
     "Microsoft.Extensions.Configuration/10.0.15": {
       "type": "package",
       "serviceable": true,
@@ -963,12 +1015,12 @@
       "path": "microsoft.extensions.dependencyinjection/10.0.15",
       "hashPath": "microsoft.extensions.dependencyinjection.10.0.15.nupkg.sha512"
     },
-    "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
+    "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-KczR2nV7ooeimtZxAawPht/FJUHnX+uoWy7y4pba+iaRQBwUM2NwtiqZg+/FpZDHUf2RkkzveGkhMTWDNzmDUA==",
-      "path": "microsoft.extensions.dependencyinjection.abstractions/10.0.15",
-      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512"
+      "sha512": "sha512-kKh8j78Ec09QGH5Vp82pHxlPIa6U1svZPpGDdKSLK9/3sj02Ot93CDLGZQe8rX8T0ga8dGmD4cOJM302qwMzxw==",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/10.0.16",
+      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.10.0.16.nupkg.sha512"
     },
     "Microsoft.Extensions.DependencyModel/10.0.15": {
       "type": "package",
@@ -1005,12 +1057,12 @@
       "path": "microsoft.extensions.logging/10.0.15",
       "hashPath": "microsoft.extensions.logging.10.0.15.nupkg.sha512"
     },
-    "Microsoft.Extensions.Logging.Abstractions/10.0.15": {
+    "Microsoft.Extensions.Logging.Abstractions/10.0.16": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-s5xzXGWqqlmmThMnQ1rnmL7QLwbluB2JqX9NaK8C9HPuHzN7kfmiddTRbwts5rQssATkh2B18RrofjeUD8g14A==",
-      "path": "microsoft.extensions.logging.abstractions/10.0.15",
-      "hashPath": "microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512"
+      "sha512": "sha512-DBqfxE5p/mFWbrJECJHtSUL5PYVjcdFabCdhiolUiMAUNGAI56m2yxKKcpXvWczgNk0YECquO9lC5kh1T9nzig==",
+      "path": "microsoft.extensions.logging.abstractions/10.0.16",
+      "hashPath": "microsoft.extensions.logging.abstractions.10.0.16.nupkg.sha512"
     },
     "Microsoft.Extensions.Options/10.0.15": {
       "type": "package",
@@ -1096,6 +1148,20 @@
       "path": "npgsql.entityframeworkcore.postgresql/10.0.4",
       "hashPath": "npgsql.entityframeworkcore.postgresql.10.0.4.nupkg.sha512"
     },
+    "RESPite/3.6.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-yn9EZ/10lrBOOjLwhwKFSlm1CxHjNhwGSnTk/UyarvY0JL4x863xobl6Cy4ySJejCV9ExA10IWM5e8dPv0choQ==",
+      "path": "respite/3.6.0",
+      "hashPath": "respite.3.6.0.nupkg.sha512"
+    },
+    "StackExchange.Redis/3.6.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-wq/8v23ec2My8tL9DePEHSXt8/H6yPMAszOwAIx+xPUd9tQ5AOJ4X2+SAy0IdBugIOghNWv1fFrI8DTd6cD78g==",
+      "path": "stackexchange.redis/3.6.0",
+      "hashPath": "stackexchange.redis.3.6.0.nupkg.sha512"
+    },
     "System.CodeDom/6.0.0": {
       "type": "package",
       "serviceable": true,
@@ -1151,6 +1217,13 @@
       "sha512": "sha512-U+k7OUddECAW1A+6WK4qMMTMIc6oXPlEEgJwT4xFJ9xYzQF56UI/UgWIsBAzWLE8WoNdpyx/mDclkEMjUh9fJg==",
       "path": "system.identitymodel.tokens.jwt/8.25.0",
       "hashPath": "system.identitymodel.tokens.jwt.8.25.0.nupkg.sha512"
+    },
+    "System.IO.Hashing/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-bu1jJucgnXHL1SYdQhNoIc996eWpeq8VibqDpXvd2k31/jpSpBCJHk+ABh78tI0OuUcPtMv0ZX9apZS0h70P8w==",
+      "path": "system.io.hashing/10.0.16",
+      "hashPath": "system.io.hashing.10.0.16.nupkg.sha512"
     },
     "CommerceAPI.Application/1.0.0": {
       "type": "project",

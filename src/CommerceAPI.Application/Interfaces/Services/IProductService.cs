@@ -9,8 +9,8 @@ public interface IProductService
 
     Task<PagedResponse<ProductResponseDto>> GetAllProductsAsync(ProductFilterDto filter);
 
-    Task<Product?> GetProductByIdAsync(int id);
-
+    Task<ProductResponseDto?> GetProductByIdAsync(int id);
+    
     Task<Product?> UpdateProductAsync(int id, UpdateProductDto product);
 
     Task<bool> DeleteProductAsync(int id);

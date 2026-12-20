@@ -1,10 +1,13 @@
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using CommerceAPI.Application.Constants;
+using CommerceAPI.Application.Interfaces.Security;
 using CommerceAPI.Domain.Constants;
 using CommerceAPI.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using StackExchange.Redis;
 
 namespace CommerceAPI.Api.Extensions;
 
@@ -45,6 +48,56 @@ public static class AuthenticationExtensions
                     RoleClaimType = ClaimTypes.Role,
 
                     ClockSkew = TimeSpan.Zero
+                };
+
+                options.Events = new JwtBearerEvents
+
+                {
+                    OnTokenValidated = async context =>
+
+                    {
+                        var tokenId = context.Principal?
+                            .FindFirst(JwtRegisteredClaimNames.Jti)?
+                            .Value;
+
+                        if (string.IsNullOrWhiteSpace(tokenId))
+
+                        {
+                            context.Fail("Token ID is missing.");
+
+                            return;
+                        }
+
+                        var blacklistService = context.HttpContext
+                            .RequestServices
+                            .GetRequiredService<ITokenBlacklistService>();
+
+                        try
+
+                        {
+                            if (await blacklistService.IsRevokedAsync(tokenId))
+
+                            {
+                                context.Fail("Token has been revoked.");
+                            }
+                        }
+
+                        catch (Exception ex) when (
+                            ex is RedisException or TimeoutException)
+
+                        {
+                            var logger = context.HttpContext
+                                .RequestServices
+                                .GetRequiredService<ILoggerFactory>()
+                                .CreateLogger("TokenBlacklist");
+
+                            logger.LogError(
+                                ex,
+                                "Token blacklist validation failed.");
+
+                            context.Fail("Token validation unavailable.");
+                        }
+                    }
                 };
             });
 

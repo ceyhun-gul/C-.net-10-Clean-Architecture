@@ -164,3 +164,7 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/Microsoft.Extensions.Caching.StackExchangeRedis.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/RESPite.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/StackExchange.Redis.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI/src/CommerceAPI.Api/bin/Debug/net10.0/System.IO.Hashing.dll

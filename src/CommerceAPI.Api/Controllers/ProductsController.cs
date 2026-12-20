@@ -147,43 +147,34 @@ public class ProductsController : ControllerBase
         );
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     [AllowAnonymous]
-    public async Task<IActionResult> GetProductById(int id)
+    public async Task<IActionResult> GetProductById([FromRoute] int id)
+
     {
         var product = await _productService.GetProductByIdAsync(id);
 
-        if (product == null)
+        if (product is null)
 
         {
-            var newResponse = new ApiResponse<ProductResponseDto>
+            return NotFound(new ApiResponse<ProductResponseDto>
+
             {
                 Success = false,
-                Data = null,
-                Errors = null,
-                Message = "Ürün bulunamadı"
-            };
-            return NotFound(newResponse);
+
+                Message = "Ürün bulunamadı."
+            });
         }
 
-        var newProduct = new ProductResponseDto
-        {
-            Id = product.Id,
-            Name = product.Name,
-            Description = product.Description,
-            Price = product.Price,
-            Stock = product.Stock,
-            CategoryId = product.CategoryId
-        };
+        return Ok(new ApiResponse<ProductResponseDto>
 
-        var response = new ApiResponse<ProductResponseDto>
         {
             Success = true,
-            Data = newProduct,
-            Errors = null,
+
+            Data = product,
+
             Message = "Ürün başarıyla getirildi."
-        };
-        return Ok(response);
+        });
     }
 
     [HttpPut("{id}")]
